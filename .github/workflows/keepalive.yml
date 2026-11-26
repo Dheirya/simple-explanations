@@ -8,9 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          psql "$DATABASE_URL" -c "
-            CREATE TABLE IF NOT EXISTS keepalive (id int PRIMARY KEY, ts timestamptz);
-            INSERT INTO keepalive VALUES (1, now())
-            ON CONFLICT (id) DO UPDATE SET ts = now();"
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          curl --fail --silent --show-error --max-time 60 \
+            -H "Origin: https://simplexp.org" \
+            https://api.simplexp.org/all_categories/ > /dev/null
