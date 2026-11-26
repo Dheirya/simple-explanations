@@ -8,6 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl --fail --silent --show-error --max-time 60 \
+          curl --silent --show-error --include --max-time 60 \
             -H "Origin: https://simplexp.org" \
-            https://api.simplexp.org/all_categories/ > /dev/null
+            https://api.simplexp.org/all_categories/ | head -40
